@@ -22,6 +22,7 @@ void saveTemperatureToFile(double temp) {
 }
 
 double calculateAverageTemperature() {
+    double temp; 
     FILE *file = fopen("temperatures.txt", "r");
     if (file == NULL) {
         printf("Error opening file for reading\n");
@@ -45,9 +46,10 @@ int main(int argc, char* argv[]) {
     double temp;
     double minTemp = 68.0;
     double maxTemp = 75.0;
+    double newMin;
+    double newMax;
     int choice;
 
-    gpioInitialise();
     if (gpioInitialise() < 0) {
         printf("pigpio initialisation failed\n");
         return 1;
@@ -57,38 +59,52 @@ int main(int argc, char* argv[]) {
     gpioWrite(PIN,1);
 
     while(1) {
-        printf("Enter temperature: ");
-        print("Change range (min and max):");
-        print("Calculate range.");
-        print("Exit)");
-        printf("Enter your choice: ");
-        if (scanf("%lf", &choice) != 1 || choice == 4) {
-        
+        printf("\n1. Enter temperature\n");
+        printf("2. Change range (min and max)\n");
+        printf("3. Show average\n");
+        printf("4. Exit\n");
+        printf("Enter your choice:");
+
+        if (scanf("%d", &choice) != 1 || choice == 4) {
+            break;
         }
 
         switch(choice) {
             case 1:
                 printf("Enter temperature: ");
-                scanf("%lf", &temp);
-                if (isAcceptableTemperature(temp, minTemp, maxTemp)) {
-                    printf("Temperature %.2f is within the acceptable range.\n", temp);
-                    saveTemperatureToFile(temp);
-                } else {
-                    printf("Temperature %.2f is out of the acceptable range.\n", temp);
+                if (scanf("%lf", &temp) != 1) {
+                    printf("Invalid temperature.\n");
+                    break;
                 }
+
+                if (isAcceptableTemperature(temp, minTemp, maxTemp)) {
+                    printf("Temperature %.2f F is within range.\n", temp);
+                    gpioWrite(PIN, 0);
+                } else {
+                    printf("Warning: %.2f F is out of range.\n", temp);
+                    gpioWrite(PIN, 1);
+                }
+
                 saveTemperatureToFile(temp);
                 break;
+
             case 2:
-                printf("Enter minimum temperature: ");
-                scanf("%lf", &minTemp);
-                printf("Enter maximum temperature: ");
-                scanf("%lf", &maxTemp);
+                printf("Enter minimum and maximum temperature (ex: 70 80): ");
+                if (scanf("%lf %lf", &newMin, &newMax) == 2 && newMin <= newMax) {
+                    minTemp = newMin;
+                    maxTemp = newMax;
+                } else {
+                    printf("Invalid Range.");
+                }
                 break;
+
             case 3:
-                displayAverageTemperature();
+                printf("Average temperature: %.2f\n", calculateAverageTemperature());
                 break;
+
             case 4:
                 return 0; 
+                
             default:
                 printf("Invalid choice. Please try again.\n");
         }

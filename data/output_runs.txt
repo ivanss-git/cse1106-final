@@ -1,0 +1,103 @@
+ivan@raspberrypi:~/cse1106-final $ sudo ./led
+
+1. Enter temperature
+2. Change range (min and max)
+3. Show average
+4. Exit
+Enter your choice:1
+Enter temperature: 65
+Warning: 65.00 F is out of range.
+
+1. Enter temperature
+2. Change range (min and max)
+3. Show average
+4. Exit
+Enter your choice:1
+Enter temperature: 68
+Temperature 68.00 F is within range.
+
+1. Enter temperature
+2. Change range (min and max)
+3. Show average
+4. Exit
+Enter your choice:1
+Enter temperature: 70
+Temperature 70.00 F is within range.
+
+1. Enter temperature
+2. Change range (min and max)
+3. Show average
+4. Exit
+Enter your choice:1
+Enter temperature: 73
+Temperature 73.00 F is within range.
+
+1. Enter temperature
+2. Change range (min and max)
+3. Show average
+4. Exit
+Enter your choice:1
+Enter temperature: 75
+Temperature 75.00 F is within range.
+
+1. Enter temperature
+2. Change range (min and max)
+3. Show average
+4. Exit
+Enter your choice:1
+Enter temperature: 78
+Warning: 78.00 F is out of range.
+
+1. Enter temperature
+2. Change range (min and max)
+3. Show average
+4. Exit
+Enter your choice:2
+Enter minimum and maximum temperature (ex: 70 80): 70 80
+
+1. Enter temperature
+2. Change range (min and max)
+3. Show average
+4. Exit
+Enter your choice:1
+Enter temperature: 70
+Temperature 70.00 F is within range.
+
+1. Enter temperature
+2. Change range (min and max)
+3. Show average
+4. Exit
+Enter your choice:1
+Enter temperature: 69
+Warning: 69.00 F is out of range.
+
+1. Enter temperature
+2. Change range (min and max)
+3. Show average
+4. Exit
+Enter your choice:1
+Enter temperature: 80
+Temperature 80.00 F is within range.
+
+1. Enter temperature
+2. Change range (min and max)
+3. Show average
+4. Exit
+Enter your choice:1
+Enter temperature: 81
+Warning: 81.00 F is out of range.
+
+1. Enter temperature
+2. Change range (min and max)
+3. Show average
+4. Exit
+Enter your choice:3
+Average temperature: 67.64
+
+1. Enter temperature
+2. Change range (min and max)
+3. Show average
+4. Exit
+Enter your choice:4
+ivan@raspberrypi:~/cse1106-final $ ls
+data  docs  led  led_test  README.md  src  status.txt  temperatures.txt  tests
