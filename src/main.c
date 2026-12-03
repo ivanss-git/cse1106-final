@@ -3,6 +3,8 @@
 #include <pigpio.h>
 #define PIN 17 // paper says physical pin 11
 
+void runTemperatureTests();
+
 double isAcceptableTemperature(double temp, double minTemp, double maxTemp) {
     if (temp < minTemp || temp > maxTemp) {
         return 0; // Temperature is out of range
